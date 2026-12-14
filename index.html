@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0A1628">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Официальный отчёт главы коллегии перед администрацией мэрии. Отправка раз в две недели.">
+  <title>Отчёт главы коллегии — Мэрия</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    :root {
+      --bg-deep: #0A1628;
+      --bg-card: rgba(20, 33, 61, 0.55);
+      --border-glow: rgba(212, 175, 55, 0.35);
+      --gold: #D4AF37;
+      --gold-soft: #F2D77E;
+      --snow: #F5F7FA;
+      --text: #E8EEF5;
+      --text-dim: #9DAEC4;
+      --success: #4ADE80;
+      --error: #F87171;
+      --header-offset: 108px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text);
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background: radial-gradient(ellipse at top, #0A1628 0%, #050B18 72%);
+    }
+
+    /* Зимние световые пятна */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 46vw;
+      height: 46vw;
+      min-width: 320px;
+      min-height: 320px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background: #D4AF37;
+      top: -14vw;
+      left: -12vw;
+    }
+
+    body::after {
+      background: #4A7BC8;
+      right: -14vw;
+      bottom: -16vw;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--snow);
+      box-shadow: 0 0 8px var(--gold-soft);
+      opacity: 0.45;
+      animation: twinkle 3.8s ease-in-out infinite;
+    }
+
+    .star:nth-child(1) { top: 18%; left: 8%; }
+    .star:nth-child(2) { top: 28%; right: 7%; animation-delay: -1.6s; }
+    .star:nth-child(3) { bottom: 14%; left: 14%; animation-delay: -2.4s; width: 2px; height: 2px; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.95; transform: scale(1); }
+    }
+
+    ::selection {
+      background: rgba(212, 175, 55, 0.35);
+      color: var(--snow);
+    }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      z-index: 80;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--bg-deep);
+      font-weight: 700;
+      transform: translateY(-160%);
+    }
+
+    .skip:focus {
+      transform: none;
+    }
+
+    a {
+      color: var(--gold-soft);
+    }
+
+    /* Шапка */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10, 22, 40, 0.72);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+    }
+
+    .header__inner {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .crest {
+      width: 42px;
+      height: 48px;
+      flex: none;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.35));
+    }
+
+    .brand__name {
+      font-family: "Unbounded", "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+      color: var(--snow);
+    }
+
+    .header__meta {
+      margin: 0;
+      text-align: right;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .header__meta strong {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .header__line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.85), transparent);
+    }
+
+    .star-rail {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    .star-rail span {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      opacity: 0.4;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .star-rail span:nth-child(odd) { animation-delay: 0.45s; }
+    .star-rail span:nth-child(3n) { animation-delay: 1.15s; background: var(--snow); }
+
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      width: min(900px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 12px 8px 6px;
+    }
+
+    .hero__mark {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.45));
+    }
+
+    .hero__mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero__title {
+      margin: 0;
+      font-family: "Unbounded", "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.85rem, 4.6vw, 2.8rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: var(--gold-soft);
+    }
+
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .hero__title {
+        background-image: linear-gradient(90deg, #F2D77E, #D4AF37, #F2D77E);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: shimmer 6s ease infinite;
+      }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero__lead {
+      margin: 12px 0 0;
+      color: var(--text-dim);
+      font-size: 1.05rem;
+    }
+
+    form,
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Карточки */
+    .card {
+      background: var(--bg-card);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      padding: 24px;
+      scroll-margin-top: var(--header-offset);
+      transition: box-shadow 0.3s ease;
+    }
+
+    @media (hover: hover) {
+      .card:hover,
+      .card:focus-within {
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06),
+          0 0 24px -4px var(--gold);
+      }
+    }
+
+    .js .card {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .js .card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 0.7s ease var(--d, 0ms),
+        transform 0.7s ease var(--d, 0ms),
+        box-shadow 0.3s ease;
+    }
+
+    .card__title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      font-family: "Unbounded", "Manrope", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--gold-soft);
+    }
+
+    .info-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      scroll-margin-top: var(--header-offset);
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--snow);
+    }
+
+    .req {
+      color: var(--gold);
+      margin-left: 2px;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      background: rgba(10, 22, 40, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 12px 16px;
+      min-height: 48px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    select {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23D4AF37' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 42px;
+    }
+
+    input[type="date"] {
+      color-scheme: dark;
+    }
+
+    ::placeholder {
+      color: var(--text-dim);
+      opacity: 1;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15), 0 0 18px rgba(212, 175, 55, 0.18);
+    }
+
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    input.is-invalid,
+    textarea.is-invalid,
+    select.is-invalid,
+    input.is-invalid:focus,
+    textarea.is-invalid:focus,
+    select.is-invalid:focus {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .hint {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+    }
+
+    .hint .is-over {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: center;
+      padding-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 48px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #0A1628;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background-image: linear-gradient(135deg, #D4AF37, #F2D77E, #D4AF37);
+      background-size: 200% 200%;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.45), 0 6px 20px rgba(0, 0, 0, 0.4);
+      animation: goldShift 3s ease infinite;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @keyframes goldShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      cursor: wait;
+      transform: none;
+      color: var(--gold-soft);
+      background: #12203a;
+      animation: none;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn__icon,
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      border-radius: 50%;
+      border: 2px solid rgba(212, 175, 55, 0.28);
+      border-top-color: #F2D77E;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border-glow);
+      background: rgba(10, 22, 40, 0.45);
+      color: var(--gold-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+    }
+
+    .history__empty {
+      margin: 0;
+      text-align: center;
+      color: var(--text-dim);
+      padding: 12px 0 4px;
+    }
+
+    .history__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(10, 22, 40, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .history__date {
+      margin: 0;
+      font-weight: 700;
+      color: var(--snow);
+    }
+
+    .history__fio {
+      margin: 2px 0 0;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      padding: 8px 16px 28px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+    }
+
+    .footer__sky {
+      margin: 0 0 8px;
+      letter-spacing: 0.35em;
+      color: rgba(242, 215, 126, 0.75);
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    .toasts {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(380px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 14px 16px;
+      border-radius: 16px;
+      color: var(--text);
+      background: rgba(20, 33, 61, 0.72);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      transform: translateX(120%);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .toast.is-in {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .toast--success {
+      box-shadow: inset 3px 0 0 var(--success), 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast--error {
+      box-shadow: inset 3px 0 0 var(--error), 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .noscript {
+      position: relative;
+      z-index: 1;
+      margin: 12px auto;
+      width: min(900px, calc(100% - 32px));
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glow);
+      color: var(--gold-soft);
+      text-align: center;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      .header__inner {
+        width: min(1100px, calc(100% - 28px));
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 0;
+        gap: 8px;
+      }
+
+      .header__meta {
+        width: 100%;
+        text-align: left;
+      }
+
+      main {
+        width: min(900px, calc(100% - 28px));
+        padding-top: 18px;
+      }
+
+      .card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 16px 20px;
+      }
+
+      .history__item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toasts {
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .js .card {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true">
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+  </div>
+
+  <header class="header">
+    <div class="header__inner">
+      <div class="brand">
+        <svg class="crest" viewBox="0 0 64 72" aria-hidden="true">
+          <defs>
+            <linearGradient id="crest-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F2D77E"/>
+              <stop offset="55%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#F2D77E"/>
+            </linearGradient>
+          </defs>
+          <path fill="rgba(212,175,55,0.12)" stroke="url(#crest-gold)" stroke-width="2" d="M32 3.5 57 14.5V36c0 13.2-9.2 23.2-25 29.2C16.2 59.2 7 49.2 7 36V14.5L32 3.5z"/>
+          <path fill="url(#crest-gold)" d="M32 18 40.2 30h-4.1L43 41.5H34v6h-4v-6H21L27.9 30H23.8L32 18z"/>
+          <path fill="#F2D77E" d="m32 13.2 1.5 3.2-1.5-.8-1.5.8 1.5-3.2z"/>
+        </svg>
+        <span class="brand__name">Мэрия — Коллегия</span>
+      </div>
+      <p class="header__meta">
+        <strong id="header-date"></strong>
+        <span id="header-period"></span>
+      </p>
+    </div>
+    <div class="header__line" aria-hidden="true"></div>
+    <div class="star-rail" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span>
+    </div>
+  </header>
+
+  <noscript>
+    <p class="noscript">Для отправки и сохранения отчёта включите JavaScript.</p>
+  </noscript>
+
+  <main id="content">
+    <section class="hero">
+      <div class="hero__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M32 6v52M12 17.5 52 46.5M52 17.5 12 46.5"/>
+            <path d="m32 14-5 6M32 14l5 6M32 50l-5-6M32 50l5-6"/>
+            <path d="m18.5 22.5 5.5 3-4.5 5.5M45.5 22.5 40 25.5l4.5 5.5M18.5 41.5 24 38.5l-4.5-5.5M45.5 41.5 40 38.5l4.5-5.5"/>
+            <circle cx="32" cy="32" r="2.2" fill="currentColor" stroke="none"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="hero__title">Отчёт главы коллегии</h1>
+      <p class="hero__lead">Перед администрацией мэрии · раз в две недели</p>
+    </section>
+
+    <form id="report-form" novalidate>
+      <section class="card" aria-labelledby="info-title">
+        <h2 class="card__title" id="info-title">Информация об отчёте</h2>
+        <div class="info-grid">
+          <div class="field field--full">
+            <label for="fio">ФИО главы коллегии <span class="req" aria-hidden="true">*</span><span class="visually-hidden">обязательное поле</span></label>
+            <input id="fio" name="fio" type="text" autocomplete="name" required aria-required="true" placeholder="Иванов Иван Иванович">
+          </div>
+          <div class="field">
+            <label for="report-date">Дата отчёта <span class="req" aria-hidden="true">*</span><span class="visually-hidden">обязательное поле</span></label>
+            <input id="report-date" name="report-date" type="date" required aria-required="true" aria-describedby="date-hint">
+            <p class="hint" id="date-hint"></p>
+          </div>
+          <div class="field">
+            <label for="period">Отчётный период</label>
+            <select id="period" name="period">
+              <option value="1–15 число">1–15 число</option>
+              <option value="16–конец месяца">16–конец месяца</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="state-title">
+        <h2 class="card__title" id="state-title">1. Состояние коллегии</h2>
+        <div class="field">
+          <label for="state">Описание <span class="req" aria-hidden="true">*</span><span class="visually-hidden">обязательное поле</span></label>
+          <textarea id="state" name="state" required aria-required="true" aria-label="Состояние коллегии" placeholder="Кратко опишите текущее состояние коллегии…"></textarea>
+          <p class="hint"><span data-for="state">0</span> / 1024</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="problems-title">
+        <h2 class="card__title" id="problems-title">2. Проблемы</h2>
+        <div class="field">
+          <label for="problems">Описание <span class="req" aria-hidden="true">*</span><span class="visually-hidden">обязательное поле</span></label>
+          <textarea id="problems" name="problems" required aria-required="true" aria-label="Проблемы" placeholder="Какие сложности требуют внимания администрации…"></textarea>
+          <p class="hint"><span data-for="problems">0</span> / 1024</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="plans-title">
+        <h2 class="card__title" id="plans-title">3. Планы на следующий период</h2>
+        <div class="field">
+          <label for="plans">Описание <span class="req" aria-hidden="true">*</span><span class="visually-hidden">обязательное поле</span></label>
+          <textarea id="plans" name="plans" required aria-required="true" aria-label="Планы на следующий период" placeholder="Что планируется на следующий отчётный период…"></textarea>
+          <p class="hint"><span data-for="plans">0</span> / 1024</p>
+        </div>
+      </section>
+
+      <div class="submit-row">
+        <button type="submit" class="btn" id="submit-btn">
+          <span class="btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <path d="M12 3v18M5.2 6.8l13.6 10.4M18.8 6.8 5.2 17.2"/>
+                <path d="m12 7.2-1.8 2M12 7.2l1.8 2M12 16.8l-1.8-2M12 16.8l1.8-2"/>
+              </g>
+            </svg>
+          </span>
+          <span class="spinner" id="submit-spinner" hidden></span>
+          <span id="submit-label">Отправить отчёт в администрацию</span>
+        </button>
+      </div>
+    </form>
+
+    <section class="card" aria-labelledby="history-title">
+      <h2 class="card__title" id="history-title">История отчётов</h2>
+      <p class="hint">Последние 10 отчётов хранятся в этом браузере.</p>
+      <p class="history__empty" id="history-empty">Отчётов пока нет</p>
+      <ul class="history__list" id="history-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__sky" aria-hidden="true">✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦</p>
+    <p>© Мэрия, <span id="year"></span> · Официальный документ · С Новым Годом 🎄</p>
+  </footer>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "mairie_reports";
+      var HISTORY_LIMIT = 10;
+      var STORAGE_LIMIT = 50;
+      var DISCORD_LIMIT = 1024;
+      var EMBED_BUDGET = 6000;
+      var WEBHOOK_URL = "https://discord.com/api/webhooks/1582024270358249483/cgyOQ4Sv8Z14OYnGmae6-12ISKT1srOUD-VcZsonPXNe4avoWLV3QhTVu-4TlP2_E0s7";
+
+      var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var fio = document.getElementById("fio");
+      var reportDate = document.getElementById("report-date");
+      var period = document.getElementById("period");
+      var state = document.getElementById("state");
+      var problems = document.getElementById("problems");
+      var plans = document.getElementById("plans");
+      var form = document.getElementById("report-form");
+      var submitBtn = document.getElementById("submit-btn");
+      var submitLabel = document.getElementById("submit-label");
+      var submitSpinner = document.getElementById("submit-spinner");
+      var submitIcon = submitBtn.querySelector(".btn__icon");
+      var historyList = document.getElementById("history-list");
+      var historyEmpty = document.getElementById("history-empty");
+      var toastRoot = document.getElementById("toasts");
+      var sending = false;
+
+      var requiredFields = [fio, reportDate, state, problems, plans];
+
+      /* ---------- Снег ---------- */
+      var canvas = document.getElementById("snow");
+      var ctx = canvas.getContext("2d");
+      var flakes = [];
+      var viewW = 0;
+      var viewH = 0;
+      var lastCount = 0;
+      var snowFrame = 0;
+      var snowActive = false;
+      var snowAnimate = !motionQuery.matches;
+
+      function flakeCount() {
+        return window.matchMedia("(max-width: 768px)").matches ? 60 : 120;
+      }
+
+      function createFlake(scattered) {
+        return {
+          x: Math.random() * viewW,
+          y: scattered ? Math.random() * viewH : -6,
+          radius: 1 + Math.random() * 3,
+          speed: 0.3 + Math.random() * 0.9,
+          alpha: 0.4 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.008 + Math.random() * 0.018,
+          drift: 0.25 + Math.random() * 0.45
+        };
+      }
+
+      function resizeSnow() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        canvas.width = Math.floor(viewW * dpr);
+        canvas.height = Math.floor(viewH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = "#ffffff";
+        var count = flakeCount();
+        if (count !== lastCount) {
+          lastCount = count;
+          flakes = [];
+          for (var i = 0; i < count; i += 1) flakes.push(createFlake(true));
+        }
+        if (!snowAnimate) drawSnow();
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, viewW, viewH);
+        for (var i = 0; i < flakes.length; i += 1) {
+          var flake = flakes[i];
+          if (snowAnimate) {
+            flake.y += flake.speed;
+            flake.phase += flake.freq;
+            flake.x += Math.sin(flake.phase) * flake.drift;
+            if (flake.y > viewH + 6) {
+              flake.y = -6;
+              flake.x = Math.random() * viewW;
+            }
+            if (flake.x < -8) flake.x = viewW + 8;
+            if (flake.x > viewW + 8) flake.x = -8;
+          }
+          ctx.globalAlpha = flake.alpha;
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function snowLoop() {
+        if (!snowActive) return;
+        drawSnow();
+        snowFrame = window.requestAnimationFrame(snowLoop);
+      }
+
+      function startSnow() {
+        if (!snowAnimate || snowActive) return;
+        snowActive = true;
+        snowLoop();
+      }
+
+      function stopSnow() {
+        snowActive = false;
+        window.cancelAnimationFrame(snowFrame);
+      }
+
+      resizeSnow();
+      if (snowAnimate) startSnow();
+      else drawSnow();
+
+      window.addEventListener("resize", resizeSnow);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stopSnow();
+        else startSnow();
+      });
+
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener("change", function (event) {
+          snowAnimate = !event.matches;
+          if (!snowAnimate) {
+            stopSnow();
+            drawSnow();
+          } else {
+            startSnow();
+          }
+        });
+      }
+
+      /* ---------- Дата, неделя ISO, подписи ---------- */
+      function localISODate(date) {
+        var value = date || new Date();
+        var shifted = new Date(value.getTime() - value.getTimezoneOffset() * 60000);
+        return shifted.toISOString().slice(0, 10);
+      }
+
+      function formatDate(iso) {
+        if (!iso || iso.indexOf("-") === -1) return iso || "—";
+        var parts = iso.split("-");
+        if (parts.length !== 3) return iso;
+        return parts[2] + "." + parts[1] + "." + parts[0];
+      }
+
+      function isoWeekNumber(date) {
+        var utc = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+        var day = utc.getUTCDay() || 7;
+        utc.setUTCDate(utc.getUTCDate() + 4 - day);
+        var yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
+        return Math.ceil((((utc - yearStart) / 86400000) + 1) / 7);
+      }
+
+      function applyDefaultPeriod() {
+        period.value = new Date().getDate() <= 15 ? "1–15 число" : "16–конец месяца";
+      }
+
+      function updateDateHint() {
+        var hint = document.getElementById("date-hint");
+        if (!reportDate.value) {
+          hint.textContent = "Укажите дату отчёта";
+          return;
+        }
+        var parts = reportDate.value.split("-");
+        var local = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        hint.textContent = new Intl.DateTimeFormat("ru-RU", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(local);
+      }
+
+      function fillHeader() {
+        var now = new Date();
+        var week = isoWeekNumber(now);
+        var parity = week % 2 === 0 ? "чётная" : "нечётная";
+        document.getElementById("header-date").textContent = new Intl.DateTimeFormat("ru-RU", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(now);
+        document.getElementById("header-period").textContent =
+          "Период №" + Math.ceil(week / 2) + " · неделя ISO " + week + " · " + parity;
+        document.getElementById("year").textContent = String(now.getFullYear());
+      }
+
+      reportDate.value = localISODate();
+      applyDefaultPeriod();
+      updateDateHint();
+      fillHeader();
+      reportDate.addEventListener("change", updateDateHint);
+      reportDate.addEventListener("input", updateDateHint);
+
+      [state, problems, plans].forEach(function (field) {
+        var counter = document.querySelector('[data-for="' + field.id + '"]');
+        var refresh = function () {
+          counter.textContent = String(field.value.length);
+          counter.classList.toggle("is-over", field.value.length > DISCORD_LIMIT);
+        };
+        field.addEventListener("input", refresh);
+        refresh();
+      });
+
+      /* ---------- Валидация и тосты ---------- */
+      function clearInvalid(field) {
+        field.classList.remove("is-invalid");
+        field.setAttribute("aria-invalid", "false");
+      }
+
+      function markInvalid(field) {
+        field.classList.remove("is-invalid");
+        field.setAttribute("aria-invalid", "true");
+        void field.offsetWidth;
+        field.classList.add("is-invalid");
+      }
+
+      requiredFields.forEach(function (field) {
+        field.setAttribute("aria-invalid", "false");
+        field.addEventListener("input", function () { clearInvalid(field); });
+        field.addEventListener("change", function () { clearInvalid(field); });
+      });
+
+      function showToast(message, type) {
+        var toast = document.createElement("div");
+        toast.className = "toast toast--" + type;
+        toast.setAttribute("role", type === "error" ? "alert" : "status");
+        toast.textContent = message;
+        toastRoot.appendChild(toast);
+        window.requestAnimationFrame(function () {
+          toast.classList.add("is-in");
+        });
+        window.setTimeout(function () {
+          toast.classList.remove("is-in");
+          window.setTimeout(function () {
+            toast.remove();
+          }, 400);
+        }, 4000);
+      }
+
+      function setSending(active) {
+        submitBtn.disabled = active;
+        submitBtn.setAttribute("aria-busy", active ? "true" : "false");
+        submitLabel.textContent = active ? "Отправка…" : "Отправить отчёт в администрацию";
+        submitSpinner.hidden = !active;
+        submitIcon.hidden = active;
+      }
+
+      /* ---------- Сбор отчёта и Discord ---------- */
+      function clip(value, max) {
+        var text = String(value == null ? "" : value);
+        if (text.length <= max) return text;
+        if (max <= 1) return "…";
+        return text.slice(0, max - 1) + "…";
+      }
+
+      function collectReport() {
+        return {
+          id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()),
+          fio: fio.value.trim(),
+          date: reportDate.value,
+          period: period.value,
+          state: state.value.trim(),
+          problems: problems.value.trim(),
+          plans: plans.value.trim(),
+          sentAt: new Date().toISOString()
+        };
+      }
+
+      function embedLength(embed) {
+        var total = (embed.title || "").length + ((embed.footer && embed.footer.text) || "").length;
+        (embed.fields || []).forEach(function (field) {
+          total += (field.name || "").length + (field.value || "").length;
+        });
+        return total;
+      }
+
+      function buildPayload(report) {
+        var periodValue = report.period + " · дата отчёта " + formatDate(report.date);
+        var embed = {
+          title: clip("🎄 Отчёт главы коллегии — " + report.period, 256),
+          color: 0xD4AF37,
+          timestamp: new Date().toISOString(),
+          fields: [
+            { name: "👤 Глава коллегии", value: clip(report.fio, DISCORD_LIMIT), inline: true },
+            { name: "📅 Период", value: clip(periodValue, DISCORD_LIMIT), inline: true },
+            { name: "🏛 Состояние коллегии", value: clip(report.state, DISCORD_LIMIT) },
+            { name: "⚠️ Проблемы", value: clip(report.problems, DISCORD_LIMIT) },
+            { name: "🎯 Планы", value: clip(report.plans, DISCORD_LIMIT) }
+          ],
+          footer: { text: "Мэрия · Система отчётов коллегии · ❄️" }
+        };
+
+        /* Сумма символов всех полей Discord не должна превышать 6000. */
+        var guard = 0;
+        while (embedLength(embed) > EMBED_BUDGET && guard < 12) {
+          guard += 1;
+          var longest = null;
+          embed.fields.forEach(function (field) {
+            if (!longest || field.value.length > longest.value.length) longest = field;
+          });
+          if (!longest || longest.value.length <= 80) break;
+          var overflow = embedLength(embed) - EMBED_BUDGET;
+          longest.value = clip(longest.value, Math.max(80, longest.value.length - overflow));
+        }
+
+        return { embeds: [embed] };
+      }
+
+      function loadReports() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var data = raw ? JSON.parse(raw) : [];
+          return Array.isArray(data) ? data : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function saveReports(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, STORAGE_LIMIT)));
+      }
+
+      function downloadJson(report) {
+        var blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        var safeDate = String(report.date || "otchet").replace(/[^\d-]/g, "");
+        link.href = url;
+        link.download = "otchet-" + safeDate + ".json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function renderHistory() {
+        var reports = loadReports().filter(function (item) {
+          return item && typeof item === "object";
+        }).slice(0, HISTORY_LIMIT);
+        historyList.textContent = "";
+        historyEmpty.hidden = reports.length > 0;
+        reports.forEach(function (report) {
+          var item = document.createElement("li");
+          item.className = "history__item";
+
+          var copy = document.createElement("div");
+          var dateLine = document.createElement("p");
+          dateLine.className = "history__date";
+          dateLine.textContent = formatDate(report.date) + " · " + (report.period || "—");
+          var nameLine = document.createElement("p");
+          nameLine.className = "history__fio";
+          nameLine.textContent = report.fio || "Без имени";
+          copy.appendChild(dateLine);
+          copy.appendChild(nameLine);
+
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "btn-ghost";
+          button.textContent = "Скачать JSON";
+          button.setAttribute(
+            "aria-label",
+            "Скачать JSON: " + (report.fio || "отчёт") + " от " + formatDate(report.date)
+          );
+          button.addEventListener("click", function () { downloadJson(report); });
+
+          item.appendChild(copy);
+          item.appendChild(button);
+          historyList.appendChild(item);
+        });
+      }
+
+      function clearFormExceptName() {
+        var savedName = fio.value;
+        state.value = "";
+        problems.value = "";
+        plans.value = "";
+        reportDate.value = localISODate();
+        applyDefaultPeriod();
+        updateDateHint();
+        fio.value = savedName;
+        requiredFields.forEach(clearInvalid);
+        [state, problems, plans].forEach(function (field) {
+          field.dispatchEvent(new Event("input"));
+        });
+      }
+
+      function validate() {
+        var first = null;
+        requiredFields.forEach(function (field) {
+          var empty = field.value.trim() === "";
+          if (empty) {
+            markInvalid(field);
+            if (!first) first = field;
+          } else {
+            clearInvalid(field);
+          }
+        });
+        return first;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (sending) return;
+
+        var invalid = validate();
+        if (invalid) {
+          showToast("❌ Заполните все обязательные поля", "error");
+          invalid.focus();
+          invalid.scrollIntoView({
+            behavior: motionQuery.matches ? "auto" : "smooth",
+            block: "center"
+          });
+          return;
+        }
+
+        var report = collectReport();
+        var payload = buildPayload(report);
+        sending = true;
+        setSending(true);
+
+        fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (response) {
+          if (!response.ok) {
+            showToast("❌ Ошибка отправки: " + response.status, "error");
+            return;
+          }
+          var stored = loadReports();
+          stored.unshift(report);
+          saveReports(stored);
+          clearFormExceptName();
+          renderHistory();
+          showToast("✅ Отчёт отправлен в администрацию", "success");
+        }).catch(function () {
+          showToast("❌ Ошибка отправки: сеть", "error");
+        }).then(function () {
+          sending = false;
+          setSending(false);
+        });
+      });
+
+      renderHistory();
+
+      /* Появление карточек */
+      var cards = document.querySelectorAll(".card");
+      if (motionQuery.matches || !("IntersectionObserver" in window)) {
+        cards.forEach(function (card) { card.classList.add("is-visible"); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0, rootMargin: "0px 0px 48px 0px" });
+        cards.forEach(function (card, index) {
+          card.style.setProperty("--d", Math.min(index, 8) * 70 + "ms");
+          observer.observe(card);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
